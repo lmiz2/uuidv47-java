@@ -1,0 +1,74 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'org.jreleaser' version '1.20.0'
+}
+
+ext {
+    VERSIONS = [
+            junit  : '5.10.2',
+            siphash: '2.0.0'
+    ]
+}
+
+dependencies {
+    implementation "io.whitfin:siphash:${VERSIONS.siphash}"
+
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${VERSIONS.junit}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${VERSIONS.junit}"
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            groupId = 'io.github.lmiz2.uuidv47'
+            artifactId = 'core'
+            version = '0.1.0'
+            pom {
+                name = 'core'
+                description = 'Java implementation of UUIDv47 (v7-in/v4-out façade)'
+                url = 'https://github.com/lmiz2/uuidv47-java'
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://github.com/lmiz2/uuidv47-java/blob/main/LICENSE'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'lmiz2'
+                        name = 'Hyeonseok Song'
+                    }
+                }
+                scm {
+                    url = 'https://github.com/lmiz2/uuidv47-java'
+                    connection = 'scm:git:https://github.com/lmiz2/uuidv47-java.git'
+                    developerConnection = 'scm:git:ssh://git@github.com/lmiz2/uuidv47-java.git'
+                }
+            }
+        }
+    }
+}
+
+jreleaser {
+    signing {
+        active = org.jreleaser.model.Active.ALWAYS
+        armored = true
+        mode = org.jreleaser.model.Signing.Mode.MEMORY // CI 환경변수로 GPG 키 주입
+        verify = true
+    }
+
+    release {
+        github {
+        }
+    }
+
+    deploy {
+        maven {
+            mavenCentral {
+                active = org.jreleaser.model.Active.ALWAYS
+            }
+        }
+    }
+}

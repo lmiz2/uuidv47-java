@@ -1,0 +1,16 @@
+plugins {
+    id 'me.champeau.jmh' version '0.7.3'
+}
+
+ext {
+    VERSIONS = [ jmh: '1.37' ]
+}
+
+dependencies {
+    jmh project(':core')
+}
+
+jmh {
+    jmhVersion = VERSIONS.jmh
+    duplicateClassesStrategy = DuplicatesStrategy.EXCLUDE
+}
